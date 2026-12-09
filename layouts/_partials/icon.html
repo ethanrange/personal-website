@@ -1,0 +1,24 @@
+{{- /* Inline SVG icons: {{ partial "icon.html" "github" }} */ -}}
+{{- $stroke := `fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"` -}}
+{{- $fill := `fill="currentColor"` -}}
+{{- $icons := dict
+  "email" (dict "v" "0 0 24 24" "p" $stroke "d" `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`)
+  "github" (dict "v" "0 0 16 16" "p" $fill "d" `<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>`)
+  "linkedin" (dict "v" "0 0 24 24" "p" $fill "d" `<circle cx="5" cy="5" r="2.2"/><path d="M3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4z"/>`)
+  "scholar" (dict "v" "0 0 24 24" "p" $fill "d" `<path d="M12 2 1 9.5l4.5 3A7 7 0 0 1 12 9a7 7 0 0 1 6.5 3.5l4.5-3z"/><circle cx="12" cy="16" r="5.5"/>`)
+  "twitter" (dict "v" "0 0 24 24" "p" $fill "d" `<path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"/>`)
+  "conf" (dict "v" "0 0 24 24" "p" $stroke "d" `<path d="M3 4h18M4 4v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V4M12 15v4M8 21l4-2 4 2"/>`)
+  "orcid" (dict "v" "0 0 24 24" "p" $stroke "d" `<circle cx="12" cy="12" r="10"/><path d="M8.5 10.5V17M8.5 7.2v.1M12 17V7.5h2a4.75 4.75 0 0 1 0 9.5z"/>`)
+  "dblp" (dict "v" "0 0 24 24" "p" $stroke "d" `<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>`)
+  "doc" (dict "v" "0 0 24 24" "p" $stroke "d" `<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>`)
+  "link" (dict "v" "0 0 24 24" "p" $stroke "d" `<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1-1"/>`)
+  "external" (dict "v" "0 0 24 24" "p" $stroke "d" `<path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>`)
+  "slides" (dict "v" "0 0 24 24" "p" $stroke "d" `<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/>`)
+  "menu" (dict "v" "0 0 24 24" "p" $stroke "d" `<path d="M4 6h16M4 12h16M4 18h16"/>`)
+  "sun" (dict "v" "0 0 24 24" "p" $stroke "c" "i-sun" "d" `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>`)
+  "moon" (dict "v" "0 0 24 24" "p" $stroke "c" "i-moon" "d" `<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>`)
+  "video" (dict "v" "0 0 24 24" "p" $stroke "d" `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>`)
+-}}
+{{- with index $icons . -}}
+<svg{{ with .c }} class="{{ . }}"{{ end }} viewBox="{{ .v }}" {{ .p | safeHTMLAttr }} aria-hidden="true" focusable="false">{{ .d | safeHTML }}</svg>
+{{- end -}}

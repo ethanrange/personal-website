@@ -1,0 +1,22 @@
+{{- /* schema.org Person, built from hugo.toml params and content/_index.md.
+       Values still marked PLACEHOLDER are left out. */ -}}
+{{- $p := dict "@context" "https://schema.org" "@type" "Person" "name" site.Params.name
+      "url" (strings.TrimSuffix "/" site.BaseURL) "image" (site.Params.image | absURL) -}}
+{{- with site.Params.jobTitle }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $p = merge $p (dict "jobTitle" .) }}{{ end }}{{ end -}}
+{{- with site.Params.employer }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $p = merge $p (dict "worksFor" (dict "@type" "Organization" "name" .)) }}{{ end }}{{ end -}}
+{{- $alumni := slice -}}
+{{- range .Params.education -}}
+  {{- with .institution }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $alumni = $alumni | append (dict "@type" "CollegeOrUniversity" "name" .) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- with $alumni | uniq }}{{ $p = merge $p (dict "alumniOf" .) }}{{ end -}}
+{{- $topics := slice -}}
+{{- range (site.Params.knowsAbout | default .Params.interests) -}}
+  {{- if not (hasPrefix . "PLACEHOLDER") }}{{ $topics = $topics | append . }}{{ end -}}
+{{- end -}}
+{{- with $topics }}{{ $p = merge $p (dict "knowsAbout" .) }}{{ end -}}
+{{- $same := slice -}}
+{{- range site.Params.links }}{{ with .url }}{{ $same = $same | append . }}{{ end }}{{ end -}}
+{{- with $same }}{{ $p = merge $p (dict "sameAs" .) }}{{ end -}}
+<script type="application/ld+json">
+{{ $p | jsonify (dict "indent" "  ") | safeJS }}
+</script>

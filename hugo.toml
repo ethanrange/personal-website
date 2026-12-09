@@ -1,0 +1,116 @@
+# Site-wide settings for ethanrange.com.
+# Page text lives in content/ (see README.md). Search for PLACEHOLDER to find
+# everything that still needs writing:  grep -rn PLACEHOLDER content hugo.toml
+
+baseURL = "https://ethanrange.com/"
+locale = "en-GB"
+title = "Ethan Range"
+
+# Plain pretty URLs (/projects/) and no tag/category/RSS pages.
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[module.hugoVersion]
+  min = "0.158.0"
+
+[sitemap]
+  changeFreq = ""
+  priority = -1
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[params]
+  name = "Ethan Range"
+
+  # Shown under your name on the home page and used in the Person structured data.
+  jobTitle = "PLACEHOLDER: job title"
+  employer = "PLACEHOLDER: employer"
+  location = "PLACEHOLDER: city"
+
+  # Fallback description for pages that don't set their own (about 150-160 characters).
+  description = "PLACEHOLDER: one-sentence description of you (about 155 characters)."
+
+  # Image used for link previews (Open Graph / Twitter) and structured data.
+  image = "/images/profile.png"
+  imageWidth = 309
+  imageHeight = 309
+  imageAlt = "Ethan Range's logo: a pink hexagon inside a broken hexagonal outline on a dark slate background"
+
+  # Topics for the Person structured data ("knowsAbout"). Leave empty to use the
+  # Interests list from content/_index.md.
+  knowsAbout = []
+
+  # Contact email. It is never written into the HTML as plain text: the page
+  # stores it base64-encoded and a small script builds the mailto link.
+  email = "ethan@ethanrange.com"
+
+# Profile links: shown as labelled buttons under your name, on the Contact page,
+# and as "sameAs" in the structured data. icon is one of:
+# email, github, linkedin, scholar, twitter, conf (researchr), orcid, dblp, doc, link.
+# Order here is the order on the page.
+[[params.links]]
+  name = "Email"
+  icon = "email"
+
+[[params.links]]
+  name = "GitHub"
+  icon = "github"
+  url = "https://github.com/ethanrange"
+  label = "github.com/ethanrange"
+
+[[params.links]]
+  name = "LinkedIn"
+  icon = "linkedin"
+  url = "https://www.linkedin.com/in/ethanrange"
+  label = "linkedin.com/in/ethanrange"
+
+[[params.links]]
+  name = "Google Scholar"
+  icon = "scholar"
+  url = "https://scholar.google.com/citations?user=wjHwJPIAAAAJ"
+  label = "Google Scholar"
+
+[[params.links]]
+  name = "Twitter"
+  icon = "twitter"
+  url = "https://x.com/ethanrange_"
+  label = "@ethanrange_"
+
+[[params.links]]
+  name = "researchr"
+  icon = "conf"
+  url = "https://conf.researchr.org/profile/conf/ethanrange"
+  label = "conf.researchr.org/profile/conf/ethanrange"
+
+# Uncomment and fill in to add more profiles:
+# [[params.links]]
+#   name = "ORCID"
+#   icon = "orcid"
+#   url = "https://orcid.org/0000-0000-0000-0000"
+#   label = "orcid.org/0000-0000-0000-0000"
+#
+# [[params.links]]
+#   name = "dblp"
+#   icon = "dblp"
+#   url = "https://dblp.org/pid/..."
+#   label = "dblp"
+
+# Top navigation.
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Publications"
+    pageRef = "/publications"
+    weight = 20
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 30
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 40

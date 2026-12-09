@@ -1,0 +1,32 @@
+{{ define "main" }}
+    <h2>About me</h2>
+    {{ partial "ph.html" .Content }}
+    <div class="bio-cols">
+      {{- with .Params.interests }}
+      <section aria-labelledby="interests-heading">
+        <h3 id="interests-heading">Interests</h3>
+        <ul class="interests">
+          {{- range . }}
+          <li>{{ partial "ph.html" (htmlEscape .) }}</li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+      {{- with .Params.education }}
+      <section aria-labelledby="education-heading">
+        <h3 id="education-heading">Education</h3>
+        <ul class="edu">
+          {{- range . }}
+          <li>
+            <p class="degree">{{ partial "ph.html" (htmlEscape .degree) }}{{ with .year }}, {{ partial "ph.html" (htmlEscape .) }}{{ end }}</p>
+            <p class="inst">{{ partial "ph.html" (htmlEscape .institution) }}</p>
+            {{- with .details }}
+            <p class="detail">{{ partial "ph.html" (. | markdownify) }}</p>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+{{ end }}

@@ -1,0 +1,6 @@
+{{- /* Photo, name, role and links, shown beside every page. */ -}}
+<img class="avatar" src="{{ site.Params.image }}" width="{{ site.Params.imageWidth }}" height="{{ site.Params.imageHeight }}" alt="{{ site.Params.imageAlt }}">
+{{ if .IsHome }}<h1 class="name">{{ site.Params.name }}</h1>{{ else }}<p class="name">{{ site.Params.name }}</p>{{ end }}
+<p class="role">{{ partial "ph.html" (htmlEscape site.Params.jobTitle) }}</p>
+<p class="org">{{ partial "ph.html" (htmlEscape site.Params.employer) }}, {{ partial "ph.html" (htmlEscape site.Params.location) }}</p>
+{{ partial "profile-links.html" . }}

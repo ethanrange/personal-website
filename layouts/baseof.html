@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en-GB" }}" data-theme="dark">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+{{ partial "header.html" . }}
+{{- /* Profile sidebar on every page. On the home page it is part of the main
+       content (it holds the h1); elsewhere it sits beside it as an aside. */}}
+{{- if .IsHome }}
+<main id="main" class="container layout">
+  <div class="sidebar">{{ partial "sidebar.html" . }}</div>
+  <div class="content">
+{{ block "main" . }}{{ end }}
+  </div>
+</main>
+{{- else }}
+<div class="container layout">
+  <aside class="sidebar" aria-label="About {{ site.Params.name }}">{{ partial "sidebar.html" . }}</aside>
+  <main id="main" class="content">
+{{ block "main" . }}{{ end }}
+  </main>
+</div>
+{{- end }}
+{{ partial "footer.html" . }}
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/email.js" defer></script>
+</body>
+</html>

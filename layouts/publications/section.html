@@ -1,0 +1,39 @@
+{{ define "main" }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Params.lead }}
+    <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
+    {{- end }}
+    <ul class="pub-list">
+      {{- range .Pages.ByDate.Reverse }}
+      {{- $title := .Title }}
+      <li class="pub">
+        <article>
+          <h2>{{ partial "ph.html" (htmlEscape .Title) }}</h2>
+          {{- with .Params.authors }}
+          <p class="authors">
+            {{- range $i, $a := . }}{{ if $i }}, {{ end }}{{ if eq $a site.Params.name }}<strong>{{ $a }}</strong>{{ else }}{{ partial "ph.html" (htmlEscape $a) }}{{ end }}{{ end -}}
+          </p>
+          {{- end }}
+          <p class="venue">{{ partial "ph.html" (htmlEscape .Params.venue) }}, {{ .Date.Format "2006" }}</p>
+          <p class="btn-row">
+            {{- with .Params.pdf }}
+            <a class="btn" href="{{ . }}">{{ partial "icon.html" "doc" }}PDF<span class="visually-hidden"> of {{ $title }}</span></a>
+            {{- end }}
+            {{- with .Params.doi }}
+            <a class="btn" href="https://doi.org/{{ . }}">{{ partial "icon.html" "link" }}DOI<span class="visually-hidden"> for {{ $title }}</span></a>
+            {{- end }}
+            {{- with .Params.code }}
+            <a class="btn" href="{{ . }}">{{ partial "icon.html" "github" }}Code<span class="visually-hidden"> for {{ $title }}</span></a>
+            {{- end }}
+            {{- with .Params.slides }}
+            <a class="btn" href="{{ . }}">{{ partial "icon.html" "slides" }}Slides<span class="visually-hidden"> for {{ $title }}</span></a>
+            {{- end }}
+            {{- with .Params.video }}
+            <a class="btn" href="{{ . }}">{{ partial "icon.html" "video" }}Video<span class="visually-hidden"> of {{ $title }}</span></a>
+            {{- end }}
+          </p>
+        </article>
+      </li>
+      {{- end }}
+    </ul>
+{{ end }}
