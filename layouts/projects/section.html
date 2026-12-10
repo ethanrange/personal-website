@@ -3,20 +3,37 @@
     {{- with .Params.lead }}
     <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
     {{- end }}
-    {{- /* One entry per project: name and language tag, summary, links. */}}
-    <ul class="entries">
+    {{- /* One card per project: optional picture, name and language, summary, links. */}}
+    <div class="cards-box">
+    <ul class="cards">
       {{- range .Params.projects }}
-      <li>
-        <p class="entry-title">
-          {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
-          {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
-          {{- with .language }} <span class="entry-tag">{{ . }}</span>{{ end -}}
-        </p>
-        {{- with .details }}
-        <p>{{ partial "ph.html" (. | markdownify) }}</p>
+      {{- $p := . }}
+      <li class="card{{ if .wide }} card-wide{{ end }}">
+        {{- with .image }}
+        {{- if hasPrefix . "PLACEHOLDER" }}
+        <div class="card-img placeholder">{{ . }}</div>
+        {{- else }}
+        <img class="card-img" src="{{ . }}" alt="{{ $p.imageAlt | default "" }}" loading="lazy" decoding="async">
         {{- end }}
-        {{- partial "links.html" .links }}
+        {{- end }}
+        <div class="card-body">
+          <p class="card-head">
+            <span class="card-name">
+              {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
+              {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
+            </span>
+            {{- with .language }}<span class="card-tag">{{ . }}</span>{{ end }}
+          </p>
+          {{- with .details }}
+          <p>{{ partial "ph.html" (. | markdownify) }}</p>
+          {{- end }}
+          {{- partial "links.html" .links }}
+          {{- with .note }}
+          <p class="entry-links card-tag">{{ . }}</p>
+          {{- end }}
+        </div>
       </li>
       {{- end }}
     </ul>
+    </div>
 {{ end }}

@@ -6,15 +6,17 @@ description: "PLACEHOLDER: career page description (about 150 characters)."
 # Optional line under the page heading. Delete to hide.
 lead: "PLACEHOLDER: optional intro line"
 
-# Jobs and degrees in one timeline, newest first (by start year), in the order written here.
-# Each entry is a row: date and location | title and subtitle | one-line summary and links.
+# Jobs and degrees, shown in two lists ("Work" and "Education"), newest first,
+# in the order written here. Each entry: date and place | dot | employer or
+# university · role or degree, then a one-line summary and links. The entry
+# whose date says "present" gets the filled dot.
 # Copy an entry to add another; delete one you don't need.
-#   kind:     work or education (not shown; used for the search-engine data,
-#             where education titles become "alumniOf")
+#   kind:     work or education: which list it goes in (education titles
+#             also become "alumniOf" in the search-engine data)
 #   date:     free text, e.g. "2024", "2022 – 2024", "2024 – present"
 #   location: optional, shown under the date, e.g. "London, UK"
 #   title:    the main line: employer or university
-#   subtitle: optional second line: your role, or the degree
+#   subtitle: optional: your role, or the degree (shown after the name)
 #   details:  optional one-line summary (Markdown allowed)
 #   url:      optional: makes the title a link
 #   links:    optional small links under the summary (an empty url is hidden)

@@ -30,6 +30,12 @@
             {{ .Date.Format "2006" -}}
           </p>
           {{- partial "links.html" $links }}
+          {{- with .Params.abstract }}
+          <details class="abstract">
+            <summary>Abstract</summary>
+            <p>{{ partial "ph.html" (htmlEscape .) }}</p>
+          </details>
+          {{- end }}
         </li>
         {{- end }}
       </ul>

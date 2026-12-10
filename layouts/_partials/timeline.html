@@ -1,30 +1,38 @@
-{{- /* Career rows between thin dividers: date and location | title, subtitle, summary and links.
-       Takes a list of entries with date, location, title, subtitle, details, url, links. */ -}}
-<ol class="timeline">
-  {{- range . }}
-  <li class="tl">
-    <p class="tl-meta">
-      {{- with .date }}<span class="tl-date">{{ partial "ph.html" (htmlEscape .) }}</span>{{ end -}}
-      {{- with .location }}<span class="tl-loc">{{ partial "ph.html" (htmlEscape .) }}</span>{{ end -}}
-    </p>
-    <div class="tl-head">
-      <p class="tl-title">
-        {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
-        {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
+{{- /* Career: a "Work" and an "Education" list, each entry with a dot on a
+       thin vertical line. Takes the timeline list (kind, date, location,
+       title, subtitle, details, url, links). An entry whose date says
+       "present" gets the filled dot. */ -}}
+{{- $all := . | default slice }}
+{{- range slice (dict "kind" "work" "heading" "Work") (dict "kind" "education" "heading" "Education") }}
+{{- $heading := .heading }}
+{{- with where $all "kind" .kind }}
+<section class="page-section" aria-labelledby="tl-{{ urlize $heading }}">
+  <h2 id="tl-{{ urlize $heading }}">{{ $heading }}</h2>
+  <div class="timeline-box">
+  <ol class="timeline">
+    {{- range . }}
+    <li class="tl{{ if in (lower (.date | default "")) "present" }} tl-now{{ end }}">
+      <p class="tl-meta">
+        {{- with .date }}<span class="tl-date">{{ partial "ph.html" (htmlEscape .) }}</span>{{ end -}}
+        {{- with .location }}<span class="tl-loc">{{ partial "ph.html" (htmlEscape .) }}</span>{{ end -}}
       </p>
-      {{- with .subtitle }}
-      <p class="tl-sub">{{ partial "ph.html" (htmlEscape .) }}</p>
-      {{- end }}
-    </div>
-    {{- $links := where (.links | default slice) "url" "!=" "" }}
-    {{- if or .details $links }}
-    <div class="tl-detail">
-      {{- with .details }}
-      <p>{{ partial "ph.html" (. | markdownify) }}</p>
-      {{- end }}
-      {{- partial "links.html" $links }}
-    </div>
+      <div class="tl-body">
+        <p>
+          <strong class="tl-title">
+            {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
+            {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
+          </strong>
+          {{- with .subtitle }} <span class="tl-sub">· {{ partial "ph.html" (htmlEscape .) }}</span>{{ end -}}
+        </p>
+        {{- with .details }}
+        <p class="tl-detail">{{ partial "ph.html" (. | markdownify) }}</p>
+        {{- end }}
+        {{- partial "links.html" .links }}
+      </div>
+    </li>
     {{- end }}
-  </li>
-  {{- end }}
-</ol>
+  </ol>
+  </div>
+</section>
+{{- end }}
+{{- end }}
