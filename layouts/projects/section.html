@@ -16,7 +16,7 @@
         {{- if hasPrefix .image "PLACEHOLDER" }}
         <div class="tile-img placeholder">{{ .image }}</div>
         {{- else }}
-        <img class="tile-img" src="{{ .image }}" alt="{{ $p.imageAlt | default "" }}" loading="lazy" decoding="async">
+        <img class="tile-img" src="{{ .image }}" alt="{{ $p.imageAlt | default "" }}" decoding="async">
         {{- end }}
         {{- partial "project-body.html" . }}
       </li>

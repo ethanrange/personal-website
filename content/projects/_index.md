@@ -28,8 +28,8 @@ projects:
   - title: "safe-pattern-generation"
     language: "OCaml"
     details: "PLACEHOLDER: one-line summary"
-    image: "PLACEHOLDER: talk photo or screenshot"
-    imageAlt: ""
+    image: "/images/projects/safe-pattern-generation.webp"
+    imageAlt: "Ethan presenting the work at ICFP 2024 in Milan, beside a slide of links to the code and paper"
     links:
       - name: "Code"
         url: "https://github.com/ethanrange/safe-pattern-generation"
