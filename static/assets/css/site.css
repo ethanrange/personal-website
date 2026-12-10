@@ -220,18 +220,10 @@ p { margin: 0 0 1rem; }
 .page-lead p { margin: 0; }
 
 /* ---------- Home ---------- */
-.home-section { margin-top: 2.5rem; }
-.interests { margin: 0; padding-left: 1.25rem; }
-.interests li { margin-bottom: 0.25rem; }
-.interests li::marker { color: var(--muted); }
-
-/* Timeline: jobs, degrees, papers and talks in one list, newest first.
-   Each entry is a row between thin dividers. The columns follow the width of
-   the content column (a container query), not the window:
-   narrow: "date · kind", then title, subtitle and summary stacked;
-   medium: date and kind | everything else;
-   wide:   date and kind | title and subtitle | summary. */
-.tl-intro { color: var(--muted); margin-bottom: 1rem; }
+/* Career timeline: one row per job or degree, between thin dividers. The
+   columns follow the width of the content column (a container query), not the
+   window: narrow: date, title, subtitle, summary stacked; medium: date |
+   everything else; wide: date | title and subtitle | summary. */
 .timeline {
   container-type: inline-size;
   list-style: none;
@@ -247,24 +239,19 @@ p { margin: 0 0 1rem; }
   border-bottom: 1px solid var(--border);
 }
 .tl p { margin: 0; }
-.tl-meta { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tl-kind { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.tl-date + .tl-kind::before { content: "·"; margin: 0 0.375rem; }
+.tl-date { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tl-title { font-weight: 600; }
 .tl-sub { color: var(--muted); }
 .tl-detail { margin-top: 0.25rem; }
 
 @container (min-width: 32rem) {
   .tl { grid-template-columns: 7.5rem minmax(0, 1fr); }
-  .tl-meta { grid-row: 1 / span 2; }
-  .tl-meta span { display: block; }
-  .tl-date { text-wrap: balance; }
-  .tl-date + .tl-kind::before { content: none; }
+  .tl-date { grid-row: 1 / span 2; padding-top: 0.125rem; text-wrap: balance; }
   .tl-detail { grid-column: 2; }
 }
 @container (min-width: 44rem) {
   .tl { grid-template-columns: 7.5rem minmax(0, 15rem) minmax(0, 1fr); }
-  .tl-meta { grid-row: auto; }
+  .tl-date { grid-row: auto; }
   .tl-detail { grid-column: 3; margin-top: 0; }
 }
 
@@ -294,29 +281,6 @@ p { margin: 0 0 1rem; }
 .pub h2 { font-size: 1.125rem; margin-bottom: 0.35rem; }
 .pub .authors { margin-bottom: 0.25rem; }
 .pub .venue { color: var(--muted); margin-bottom: 0.75rem; }
-
-/* ---------- Projects ---------- */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 1.25rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-}
-.card h2 { font-size: 1.125rem; margin-bottom: 0.5rem; overflow-wrap: anywhere; }
-.card h2 a { color: var(--text); text-decoration: none; }
-.card h2 a:hover { color: var(--accent); text-decoration: underline; }
-.card p { color: var(--muted); flex: 1 0 auto; }
 
 /* ---------- Contact ---------- */
 .contact-list { list-style: none; margin: 0; padding: 0; }

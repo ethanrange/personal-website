@@ -1,45 +1,4 @@
 {{ define "main" }}
     <h2>About me</h2>
     {{ partial "ph.html" .Content }}
-    {{- with .Params.interests }}
-    <section class="home-section" aria-labelledby="interests-heading">
-      <h3 id="interests-heading">Interests</h3>
-      <ul class="interests">
-        {{- range . }}
-        <li>{{ partial "ph.html" (htmlEscape .) }}</li>
-        {{- end }}
-      </ul>
-    </section>
-    {{- end }}
-    {{- with .Params.timeline }}
-    {{- $labels := dict "work" "Work" "education" "Education" "publication" "Publication" "talk" "Talk" "award" "Award" "project" "Project" }}
-    <section class="home-section" aria-labelledby="timeline-heading">
-      <h2 id="timeline-heading">Timeline</h2>
-      {{- with $.Params.timelineIntro }}
-      <p class="tl-intro">{{ partial "ph.html" (htmlEscape .) }}</p>
-      {{- end }}
-      <ol class="timeline">
-        {{- range . }}
-        <li class="tl">
-          <p class="tl-meta">
-            {{- with .date }}<span class="tl-date">{{ partial "ph.html" (htmlEscape .) }}</span>{{ end -}}
-            <span class="tl-kind">{{ .label | default (index $labels .kind) | default (humanize .kind) }}</span>
-          </p>
-          <div class="tl-head">
-            <p class="tl-title">
-              {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
-              {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
-            </p>
-            {{- with .subtitle }}
-            <p class="tl-sub">{{ partial "ph.html" (htmlEscape .) }}</p>
-            {{- end }}
-          </div>
-          {{- with .details }}
-          <p class="tl-detail">{{ partial "ph.html" (. | markdownify) }}</p>
-          {{- end }}
-        </li>
-        {{- end }}
-      </ol>
-    </section>
-    {{- end }}
 {{ end }}

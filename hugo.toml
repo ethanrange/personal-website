@@ -6,7 +6,7 @@ baseURL = "https://ethanrange.com/"
 locale = "en-GB"
 title = "Ethan Range"
 
-# Plain pretty URLs (/projects/) and no tag/category/RSS pages.
+# Plain pretty URLs (/career/) and no tag/category/RSS pages.
 disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true
 
@@ -37,8 +37,8 @@ enableRobotsTXT = true
   imageHeight = 309
   imageAlt = "Ethan Range's logo: a pink hexagon inside a broken hexagonal outline on a dark slate background"
 
-  # Topics for the Person structured data ("knowsAbout"). Leave empty to use the
-  # Interests list from content/_index.md.
+  # Optional topics for the Person structured data ("knowsAbout"), e.g.
+  # ["programming languages", "compilers"]. Leave empty to omit.
   knowsAbout = []
 
   # Contact email. It is never written into the HTML as plain text: the page
@@ -103,12 +103,12 @@ enableRobotsTXT = true
     pageRef = "/"
     weight = 10
   [[menus.main]]
-    name = "Publications"
-    pageRef = "/publications"
+    name = "Career"
+    pageRef = "/career"
     weight = 20
   [[menus.main]]
-    name = "Projects"
-    pageRef = "/projects"
+    name = "Publications"
+    pageRef = "/publications"
     weight = 30
   [[menus.main]]
     name = "Contact"

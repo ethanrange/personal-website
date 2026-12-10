@@ -16,11 +16,11 @@ grep -rn PLACEHOLDER content hugo.toml
 | Job title, employer, city, email, default description | `hugo.toml` → `[params]` |
 | Profile links (GitHub, LinkedIn, Scholar, ORCID, dblp…) | `hugo.toml` → `[[params.links]]` |
 | Navigation | `hugo.toml` → `[menus]` |
-| Home page title/description, bio, interests, timeline (jobs, degrees, papers, talks) | `content/_index.md` (the bio is the Markdown under the front matter) |
+| Home page title/description and bio | `content/_index.md` (the bio is the Markdown under the front matter) |
+| Career timeline (jobs and degrees) | `content/career/_index.md` |
 | A publication | `content/publications/<name>.md` (one file each; copy one to add another) |
-| A project card | `content/projects/<name>.md` (one file each; `draft: true` hides it, `weight` sets the order) |
 | Contact page text | `content/contact/_index.md` |
-| Page titles/descriptions for Publications, Projects, Contact | `seoTitle` and `description` in each section's `_index.md` |
+| Page titles/descriptions for Career, Publications, Contact | `seoTitle` and `description` in each section's `_index.md` |
 | Profile picture | replace `static/images/profile.png` (and update `imageWidth`/`imageHeight`/`imageAlt` in `hugo.toml`) |
 | Styling | `static/assets/css/site.css` |
 
@@ -33,7 +33,6 @@ Files in `static/` are served as-is at the same path, so `static/assets/cv.pdf` 
 ```sh
 brew install hugo      # once
 hugo server            # http://localhost:1313, reloads on save
-hugo server -D         # also shows projects marked draft: true
 ```
 
 ## Build and deploy
