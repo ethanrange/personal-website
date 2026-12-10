@@ -45,6 +45,8 @@ projects:
     links:
       - name: "Code"
         url: "https://github.com/Functional-Labelling-Lab/ProbFX-RoadMarkings"
+      - name: "Report"
+        url: "https://github.com/Functional-Labelling-Lab/.github/blob/master/reports/Final%20Report/report.pdf"
   - title: "neuroevolution-remastered"
     language: "TypeScript"
     details: "PLACEHOLDER: one-line summary"
