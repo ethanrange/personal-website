@@ -8,7 +8,7 @@ lead: "PLACEHOLDER: optional intro line"
 
 # How the tiles look: "thumbnail" (a picture on top where one is set, with a
 # one-line summary) or "text" (no pictures, longer summaries).
-cardStyle: "text"
+cardStyle: "thumbnail"
 
 # A few selected projects, shown as same-size tiles in the order written here.
 # Copy an entry to add another.
