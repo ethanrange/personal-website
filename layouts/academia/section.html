@@ -1,0 +1,31 @@
+{{ define "main" }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Params.lead }}
+    <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
+    {{- end }}
+    {{- /* Publications and talks, newest first, shown as the same rows as Career:
+           year | title and authors | venue and links. */}}
+    {{- $pubs := slice }}
+    {{- range .Pages.ByDate.Reverse }}
+      {{- $links := slice }}
+      {{- with .Params.pdf }}{{ $links = $links | append (dict "name" "PDF" "url" .) }}{{ end }}
+      {{- with .Params.doi }}{{ $links = $links | append (dict "name" "DOI" "url" (printf "https://doi.org/%s" .)) }}{{ end }}
+      {{- with .Params.code }}{{ $links = $links | append (dict "name" "Code" "url" .) }}{{ end }}
+      {{- with .Params.slides }}{{ $links = $links | append (dict "name" "Slides" "url" .) }}{{ end }}
+      {{- with .Params.video }}{{ $links = $links | append (dict "name" "Video" "url" .) }}{{ end }}
+      {{- $pubs = $pubs | append (dict "date" (.Date.Format "2006") "title" .Title
+            "subtitle" (delimit (.Params.authors | default slice) ", ") "details" .Params.venue "links" $links) }}
+    {{- end }}
+    {{- with $pubs }}
+    <section class="page-section" aria-labelledby="pubs-heading">
+      <h2 id="pubs-heading">Publications and talks</h2>
+      {{ partial "timeline.html" . }}
+    </section>
+    {{- end }}
+    {{- with .Params.organising }}
+    <section class="page-section" aria-labelledby="organising-heading">
+      <h2 id="organising-heading">Conference organising</h2>
+      {{ partial "timeline.html" . }}
+    </section>
+    {{- end }}
+{{ end }}

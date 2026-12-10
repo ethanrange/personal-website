@@ -1,0 +1,31 @@
+{{- /* Rows between thin dividers: date | title and subtitle | summary and links.
+       Takes a list of entries with date, title, subtitle, details, url, links. */ -}}
+<ol class="timeline">
+  {{- range . }}
+  <li class="tl">
+    <p class="tl-date">{{ with .date }}{{ partial "ph.html" (htmlEscape .) }}{{ end }}</p>
+    <div class="tl-head">
+      <p class="tl-title">
+        {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
+        {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
+      </p>
+      {{- with .subtitle }}
+      <p class="tl-sub">{{ partial "ph.html" (htmlEscape .) }}</p>
+      {{- end }}
+    </div>
+    {{- $links := where (.links | default slice) "url" "!=" "" }}
+    {{- if or .details $links }}
+    <div class="tl-detail">
+      {{- with .details }}
+      <p>{{ partial "ph.html" (. | markdownify) }}</p>
+      {{- end }}
+      {{- with $links }}
+      <p class="tl-links">
+        {{- range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end -}}
+      </p>
+      {{- end }}
+    </div>
+    {{- end }}
+  </li>
+  {{- end }}
+</ol>

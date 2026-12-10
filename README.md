@@ -18,13 +18,14 @@ grep -rn PLACEHOLDER content hugo.toml
 | Navigation | `hugo.toml` → `[menus]` |
 | Home page title/description and bio | `content/_index.md` (the bio is the Markdown under the front matter) |
 | Career timeline (jobs and degrees) | `content/career/_index.md` |
-| A publication | `content/publications/<name>.md` (one file each; copy one to add another) |
+| A publication or talk | `content/academia/<name>.md` (one file each; copy one to add another) |
+| Conference organising | `organising` list in `content/academia/_index.md` |
 | Contact page text | `content/contact/_index.md` |
-| Page titles/descriptions for Career, Publications, Contact | `seoTitle` and `description` in each section's `_index.md` |
+| Page titles/descriptions for Career, Academia, Contact | `seoTitle` and `description` in each section's `_index.md` |
 | Profile picture | replace `static/images/profile.png` (and update `imageWidth`/`imageHeight`/`imageAlt` in `hugo.toml`) |
 | Styling | `static/assets/css/site.css` |
 
-The structured data (schema.org `Person` on the home page and `ScholarlyArticle` on Publications) is generated from these same fields. Anything still marked `PLACEHOLDER` is left out of it.
+The structured data (schema.org `Person` on the home page and `ScholarlyArticle` on Academia) is generated from these same fields. Anything still marked `PLACEHOLDER` is left out of it.
 
 Files in `static/` are served as-is at the same path, so `static/assets/cv.pdf` is `https://ethanrange.com/assets/cv.pdf`.
 

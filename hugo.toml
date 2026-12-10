@@ -107,8 +107,8 @@ enableRobotsTXT = true
     pageRef = "/career"
     weight = 20
   [[menus.main]]
-    name = "Publications"
-    pageRef = "/publications"
+    name = "Academia"
+    pageRef = "/academia"
     weight = 30
   [[menus.main]]
     name = "Contact"

@@ -3,23 +3,5 @@
     {{- with .Params.lead }}
     <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
     {{- end }}
-    <ol class="timeline">
-      {{- range .Params.timeline }}
-      <li class="tl">
-        <p class="tl-date">{{ with .date }}{{ partial "ph.html" (htmlEscape .) }}{{ end }}</p>
-        <div class="tl-head">
-          <p class="tl-title">
-            {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
-            {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
-          </p>
-          {{- with .subtitle }}
-          <p class="tl-sub">{{ partial "ph.html" (htmlEscape .) }}</p>
-          {{- end }}
-        </div>
-        {{- with .details }}
-        <p class="tl-detail">{{ partial "ph.html" (. | markdownify) }}</p>
-        {{- end }}
-      </li>
-      {{- end }}
-    </ol>
+    {{ partial "timeline.html" .Params.timeline }}
 {{ end }}
