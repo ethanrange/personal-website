@@ -6,16 +6,17 @@ description: "PLACEHOLDER: projects page description (about 150 characters)."
 # Optional line under the page heading. Delete to hide.
 lead: "PLACEHOLDER: optional intro line"
 
-# How the tiles look: "thumbnail" (a picture on top where one is set, with a
-# one-line summary) or "text" (no pictures, longer summaries).
-cardStyle: "thumbnail"
+# Heading above the projects that have no picture.
+otherHeading: "Other projects"
 
-# A few selected projects, shown as same-size tiles in the order written here.
+# A few selected projects, in the order written here. Projects with an image
+# are shown first as picture tiles, three to a row; the rest are listed
+# below under otherHeading as full-width text cards.
 # Copy an entry to add another.
 #   title:    project name
-#   language: optional small grey label at the bottom of the tile
-#   details:  optional short summary (Markdown allowed); cut to one line under a picture
-#   image:    optional picture on top of the tile, thumbnail style only (16:9), e.g.
+#   language: optional small grey label at the bottom of the card
+#   details:  optional short summary (Markdown allowed); cut to one line on a picture tile
+#   image:    optional picture on top of the tile (16:9), e.g.
 #             "/images/projects/neuroevolution.png" for a file saved at
 #             static/images/projects/neuroevolution.png.
 #             A value starting with PLACEHOLDER shows a highlighted box instead.
