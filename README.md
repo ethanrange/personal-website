@@ -16,7 +16,7 @@ grep -rn PLACEHOLDER content hugo.toml
 | Job title, employer, city, email, default description | `hugo.toml` → `[params]` |
 | Profile links (GitHub, LinkedIn, Scholar, ORCID, dblp…) | `hugo.toml` → `[[params.links]]` |
 | Navigation | `hugo.toml` → `[menus]` |
-| Home page title/description, bio, interests, education | `content/_index.md` (the bio is the Markdown under the front matter) |
+| Home page title/description, bio, interests, timeline (jobs, degrees, papers, talks) | `content/_index.md` (the bio is the Markdown under the front matter) |
 | A publication | `content/publications/<name>.md` (one file each; copy one to add another) |
 | A project card | `content/projects/<name>.md` (one file each; `draft: true` hides it, `weight` sets the order) |
 | Contact page text | `content/contact/_index.md` |

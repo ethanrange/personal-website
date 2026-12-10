@@ -12,15 +12,41 @@ interests:
   - "PLACEHOLDER: interest"
   - "PLACEHOLDER: interest"
 
-# Newest first. "details" is optional and may use Markdown.
-education:
-  - degree: "PLACEHOLDER: degree"
-    year: "PLACEHOLDER: year"
-    institution: "PLACEHOLDER: institution"
+# Timeline on the home page: jobs, degrees, papers, talks, awards in one list.
+# Newest first; entries are shown in the order written here.
+#   kind:    work, education, publication, talk, award or project (sets the label)
+#   label:   optional, replaces the label, e.g. "Paper & talk"
+#   date:    free text, e.g. "2024", "Sep 2023 – present"
+#   title:   role, degree, paper or talk title
+#   org:     optional: employer, university, venue
+#   details: optional, may use Markdown
+#   url:     optional: makes the title a link (e.g. /publications/)
+# Education entries also feed "alumniOf" in the search-engine data.
+timeline:
+  - kind: work
+    date: "PLACEHOLDER: dates"
+    title: "PLACEHOLDER: job title"
+    org: "PLACEHOLDER: employer, city"
     details: "PLACEHOLDER: optional details"
-  - degree: "PLACEHOLDER: degree"
-    year: "PLACEHOLDER: year"
-    institution: "PLACEHOLDER: institution"
+  - kind: work
+    date: "PLACEHOLDER: dates"
+    title: "PLACEHOLDER: job title"
+    org: "PLACEHOLDER: employer, city"
+    details: "PLACEHOLDER: optional details"
+  - kind: publication
+    date: "PLACEHOLDER: date"
+    title: "PLACEHOLDER: paper or talk title"
+    org: "PLACEHOLDER: venue"
+    url: "/publications/"
+  - kind: education
+    date: "PLACEHOLDER: dates"
+    title: "PLACEHOLDER: degree"
+    org: "PLACEHOLDER: institution"
+    details: "PLACEHOLDER: optional details"
+  - kind: education
+    date: "PLACEHOLDER: dates"
+    title: "PLACEHOLDER: degree"
+    org: "PLACEHOLDER: institution"
     details: "PLACEHOLDER: optional details"
 ---
 
