@@ -29,7 +29,7 @@ projects:
     language: "OCaml"
     details: "PLACEHOLDER: one-line summary"
     image: "/images/projects/safe-pattern-generation.webp"
-    imageAlt: "Ethan presenting the work at ICFP 2024 in Milan, beside a slide of links to the code and paper"
+    imageAlt: "Ethan presenting the work at the ICFP 2024 podium in Milan, beside a slide of links to the code and paper"
     links:
       - name: "Code"
         url: "https://github.com/ethanrange/safe-pattern-generation"
@@ -40,8 +40,8 @@ projects:
   - title: "ProbFX-RoadMarkings"
     language: "Haskell, C++"
     details: "PLACEHOLDER: one-line summary"
-    image: "PLACEHOLDER: screenshot"
-    imageAlt: ""
+    image: "/images/projects/probfx-roadmarkings.webp"
+    imageAlt: "The fused-probfx logo: a bell curve over the Haskell lambda"
     links:
       - name: "Code"
         url: "https://github.com/Functional-Labelling-Lab/ProbFX-RoadMarkings"
