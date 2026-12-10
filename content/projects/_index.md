@@ -26,6 +26,12 @@ projects:
     links:
       - name: "Code"
         url: "https://github.com/ethanrange/optic-ml"
+  - title: "ProbFX-RoadMarkings"
+    language: "Haskell, C++"
+    details: "PLACEHOLDER: one-line summary"
+    links:
+      - name: "Code"
+        url: "https://github.com/Functional-Labelling-Lab/ProbFX-RoadMarkings"
   - title: "WACC Compiler"
     language: "Scala"
     details: "PLACEHOLDER: one-line summary"
