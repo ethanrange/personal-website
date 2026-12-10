@@ -3,34 +3,37 @@
     {{- with .Params.lead }}
     <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
     {{- end }}
-    {{- /* One card per project, all the same shape: name, summary, then language and
-       links on the left; an optional small picture on the right. */}}
-    <div class="cards-box">
-    <ul class="cards">
+    {{- /* One tile per project, all the same size. cardStyle "thumbnail" shows an
+       optional picture on top; "text" shows no pictures. */}}
+    {{- $style := cond (eq .Params.cardStyle "text") "text" "thumbnail" }}
+    <div class="tiles-box">
+    <ul class="tiles tiles-{{ $style }}">
       {{- range .Params.projects }}
       {{- $p := . }}
-      <li class="card">
-        <div class="card-body">
-          <p class="card-name">
+      <li class="tile">
+        {{- if eq $style "thumbnail" }}
+        {{- with .image }}
+        {{- if hasPrefix . "PLACEHOLDER" }}
+        <div class="tile-img placeholder">{{ . }}</div>
+        {{- else }}
+        <img class="tile-img" src="{{ . }}" alt="{{ $p.imageAlt | default "" }}" loading="lazy" decoding="async">
+        {{- end }}
+        {{- end }}
+        {{- end }}
+        <div class="tile-body">
+          <p class="tile-name">
             {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
             {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
           </p>
           {{- with .details }}
-          <p>{{ partial "ph.html" (. | markdownify) }}</p>
+          <p class="tile-text">{{ partial "ph.html" (. | markdownify) }}</p>
           {{- end }}
-          <div class="card-foot">
-            {{- with .language }}<span class="card-tag">{{ . }}</span>{{ end }}
+          <div class="tile-foot">
+            {{- with .language }}<span class="tile-tag">{{ . }}</span>{{ end }}
             {{- partial "links.html" .links }}
-            {{- with .note }}<span class="card-tag">{{ . }}</span>{{ end }}
+            {{- with .note }}<span class="tile-tag">{{ . }}</span>{{ end }}
           </div>
         </div>
-        {{- with .image }}
-        {{- if hasPrefix . "PLACEHOLDER" }}
-        <div class="card-img placeholder">{{ . }}</div>
-        {{- else }}
-        <img class="card-img" src="{{ . }}" alt="{{ $p.imageAlt | default "" }}" loading="lazy" decoding="async">
-        {{- end }}
-        {{- end }}
       </li>
       {{- end }}
     </ul>

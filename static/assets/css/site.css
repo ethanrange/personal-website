@@ -84,8 +84,9 @@ h1, h2, h3 { line-height: 1.25; font-weight: 600; margin: 0 0 0.75rem; }
 h1 { font-size: 1.75rem; }
 h2 { font-size: 1.375rem; }
 h3 { font-size: 1.125rem; }
-/* Page and section headings in the main column use the monospace face. */
-.content h1, .content h2 { font-family: var(--mono); font-weight: 600; letter-spacing: -0.02em; }
+/* The big headings use the monospace face: the name in the header and
+   sidebar, and page and section headings. Everything else is the UI font. */
+.brand, .sidebar .name, .content h1, .content h2 { font-family: var(--mono); font-weight: 600; letter-spacing: -0.02em; }
 p { margin: 0 0 1rem; }
 
 .visually-hidden {
@@ -252,7 +253,7 @@ p { margin: 0 0 1rem; }
 .tl-meta { font-size: 0.875rem; color: var(--muted); }
 .tl-date { font-variant-numeric: tabular-nums; }
 .tl-date + .tl-loc::before { content: "·"; margin: 0 0.375rem; }
-.tl-title { font-family: var(--mono); font-weight: 600; }
+.tl-title { font-weight: 600; }
 .tl-sub { color: var(--muted); }
 .tl-detail { margin-top: 0.125rem; }
 @container (min-width: 32rem) {
@@ -298,8 +299,8 @@ p { margin: 0 0 1rem; }
 .entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
 .entries-compact { gap: 0.75rem; }
 .entries p { margin: 0; }
-.entry-title { font-family: var(--mono); font-weight: 600; }
-.entry-name { font-family: var(--mono); font-weight: 600; }
+.entry-title { font-weight: 600; }
+.entry-name { font-weight: 600; }
 .entry-meta + .entry-links { margin-top: 0.25rem; }
 .entry-tag { margin-left: 0.375rem; font-size: 0.875rem; font-weight: 400; color: var(--muted); }
 .entry-meta { color: var(--muted); }
@@ -311,26 +312,26 @@ p { margin: 0 0 1rem; }
 .abstract summary:hover { color: var(--accent-dark); text-decoration: underline; }
 .abstract p { margin: 0.5rem 0 0; padding: 0.875rem 1rem; border-radius: 8px; background: var(--surface); font-size: 0.9375rem; }
 
-/* Projects: cards of one shape, two columns when the content column is wide
-   enough. Text on the left so names line up; an optional 16:9 thumbnail on
-   the right. */
-.cards-box { container-type: inline-size; }
-.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-.card { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; padding: 0.875rem 1rem; border: 1px solid var(--border); border-radius: 10px; }
-.card p { margin: 0; }
-.card-body { display: flex; flex-direction: column; flex: 1; align-self: stretch; gap: 0.25rem; min-width: 0; }
-.card-name { font-family: var(--mono); font-weight: 600; font-size: 0.9375rem; overflow-wrap: anywhere; }
-.card-tag { font-size: 0.8125rem; color: var(--muted); }
-.card-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-top: auto; padding-top: 0.25rem; }
-.card-foot .entry-links { margin: 0; }
-.card-img { flex: none; display: block; width: 7.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
-div.card-img { display: flex; align-items: center; justify-content: center; padding: 0.25rem; text-align: center; font-size: 0.6875rem; line-height: 1.3; overflow: hidden; }
-@container (min-width: 36rem) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
-}
-@container (max-width: 22rem) {
-  .card-img { width: 5.5rem; }
-}
+/* Projects: tiles of one size, up to three per row, every row as tall as
+   the tallest. Two styles, set by cardStyle in content/projects/_index.md:
+   "thumbnail" puts an optional 16:9 picture on top with a one-line summary;
+   "text" has no pictures and lets the summary run longer. */
+.tiles-box { container-type: inline-size; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-auto-rows: 1fr; }
+.tile { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; }
+.tile p { margin: 0; }
+.tile-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); border-bottom: 1px solid var(--border); }
+div.tile-img { display: flex; align-items: center; justify-content: center; padding: 0.5rem; text-align: center; font-size: 0.8125rem; }
+.tile-body { display: flex; flex-direction: column; flex: 1; gap: 0.25rem; padding: 0.75rem 0.875rem 0.875rem; }
+.tile-name { font-weight: 600; overflow-wrap: anywhere; }
+.tile-text { font-size: 0.9375rem; }
+.tiles-thumbnail .tile-img + .tile-body .tile-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
+.tile-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.125rem 0.75rem; margin-top: auto; padding-top: 0.375rem; font-size: 0.875rem; }
+.tile-foot .entry-links { margin: 0; }
+.tile-tag { color: var(--muted); }
+.tiles-text .tile-body { padding: 1rem 1.125rem; gap: 0.375rem; }
+@container (min-width: 26rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 44rem) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 
 /* ---------- Contact ---------- */
