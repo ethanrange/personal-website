@@ -14,7 +14,7 @@ pdf: "https://www.cl.cam.ac.uk/~jdy22/papers/safe-pattern-generation-for-multi-s
 doi: ""          # e.g. "10.1145/..." (just the DOI, not the URL)
 code: "https://github.com/ethanrange/safe-pattern-generation"
 slides: ""
-video: ""
+video: "https://youtu.be/QA4lKyEeqgY"
 # Optional: shown under a collapsed "Abstract" link. Delete to hide.
 abstract: "Multi-stage programming (MSP) is a useful way of generating optimised programs, but existing MSP systems have limited expressiveness, with no support for type-safe generation of patterns whose shape is statically unknown (i.e. determined only when code generators are run, not when they are written). This work introduces a design for typed generation of arbitrary patterns, and shows how to use the design to generate statically unknown patterns."
 ---
