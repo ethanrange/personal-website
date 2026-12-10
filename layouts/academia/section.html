@@ -13,7 +13,7 @@
       {{- with .Params.code }}{{ $links = $links | append (dict "name" "Code" "url" .) }}{{ end }}
       {{- with .Params.slides }}{{ $links = $links | append (dict "name" "Slides" "url" .) }}{{ end }}
       {{- with .Params.video }}{{ $links = $links | append (dict "name" "Video" "url" .) }}{{ end }}
-      {{- $pubs = $pubs | append (dict "date" (.Date.Format "2006") "title" .Title
+      {{- $pubs = $pubs | append (dict "date" (.Date.Format "2006") "location" .Params.location "title" .Title "url" .Params.link
             "subtitle" (delimit (.Params.authors | default slice) ", ") "details" .Params.venue "links" $links) }}
     {{- end }}
     {{- with $pubs }}

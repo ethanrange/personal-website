@@ -3,5 +3,5 @@
 {{ if .IsHome }}<h1 class="name">{{ site.Params.name }}</h1>{{ else }}<p class="name">{{ site.Params.name }}</p>{{ end }}
 <p class="role">{{ partial "ph.html" (htmlEscape site.Params.jobTitle) }}</p>
 <p class="org">{{ partial "ph.html" (htmlEscape site.Params.employer) }}</p>
-<p class="loc">{{ partial "ph.html" (htmlEscape site.Params.location) }}</p>
+<p class="loc">{{ partial "icon.html" "pin" }}<span>{{ partial "ph.html" (htmlEscape site.Params.location) }}</span></p>
 {{ partial "profile-links.html" . }}
