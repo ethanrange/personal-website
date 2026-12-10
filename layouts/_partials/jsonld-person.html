@@ -6,7 +6,7 @@
 {{- with site.Params.employer }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $p = merge $p (dict "worksFor" (dict "@type" "Organization" "name" .)) }}{{ end }}{{ end -}}
 {{- $alumni := slice -}}
 {{- range where .Params.timeline "kind" "education" -}}
-  {{- with .org }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $alumni = $alumni | append (dict "@type" "CollegeOrUniversity" "name" .) }}{{ end }}{{ end -}}
+  {{- with .title }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $alumni = $alumni | append (dict "@type" "CollegeOrUniversity" "name" .) }}{{ end }}{{ end -}}
 {{- end -}}
 {{- with $alumni | uniq }}{{ $p = merge $p (dict "alumniOf" .) }}{{ end -}}
 {{- $topics := slice -}}

@@ -226,35 +226,47 @@ p { margin: 0 0 1rem; }
 .interests li::marker { color: var(--muted); }
 
 /* Timeline: jobs, degrees, papers and talks in one list, newest first.
-   Phones: a thin line down the left with a dot per entry, "date · kind" above
-   each entry. Wider screens: date and kind in a left column, the line between. */
-.timeline { list-style: none; margin: 0; padding: 0; }
+   Each entry is a row between thin dividers. The columns follow the width of
+   the content column (a container query), not the window:
+   narrow: "date · kind", then title, subtitle and summary stacked;
+   medium: date and kind | everything else;
+   wide:   date and kind | title and subtitle | summary. */
+.tl-intro { color: var(--muted); margin-bottom: 1rem; }
+.timeline {
+  container-type: inline-size;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
 .tl {
-  position: relative;
-  margin-left: 0.3125rem;
-  padding: 0 0 1.5rem 1.25rem;
-  border-left: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.125rem 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
 }
-.tl:last-child { padding-bottom: 0; border-left-color: transparent; }
-.tl::before,
-.tl-body::before {
-  content: "";
-  position: absolute;
-  top: 0.375rem;
-  left: -0.3125rem;
-  width: 0.5625rem;
-  height: 0.5625rem;
-  border-radius: 50%;
-  background: var(--bg);
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-.tl-body::before { display: none; }
 .tl p { margin: 0; }
-.tl-meta { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.125rem; }
+.tl-meta { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tl-kind { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .tl-date + .tl-kind::before { content: "·"; margin: 0 0.375rem; }
-.tl-org, .tl-detail { color: var(--muted); }
-.tl-detail { font-size: 0.875rem; margin-top: 0.125rem; }
+.tl-title { font-weight: 600; }
+.tl-sub { color: var(--muted); }
+.tl-detail { margin-top: 0.25rem; }
+
+@container (min-width: 32rem) {
+  .tl { grid-template-columns: 7.5rem minmax(0, 1fr); }
+  .tl-meta { grid-row: 1 / span 2; }
+  .tl-meta span { display: block; }
+  .tl-date { text-wrap: balance; }
+  .tl-date + .tl-kind::before { content: none; }
+  .tl-detail { grid-column: 2; }
+}
+@container (min-width: 44rem) {
+  .tl { grid-template-columns: 7.5rem minmax(0, 15rem) minmax(0, 1fr); }
+  .tl-meta { grid-row: auto; }
+  .tl-detail { grid-column: 3; margin-top: 0; }
+}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -333,25 +345,6 @@ p { margin: 0 0 1rem; }
   /* Thin vertical divider between the sidebar and the content. */
   .content { padding-left: 2.5rem; border-left: 1px solid var(--border); min-height: 100%; }
   .avatar { width: 160px; height: 160px; }
-  .tl {
-    display: grid;
-    grid-template-columns: 9.5rem minmax(0, 1fr);
-    margin-left: 0;
-    padding: 0;
-    border-left: 0;
-  }
-  .tl::before { display: none; }
-  .tl-meta { padding-right: 1.25rem; text-align: right; margin: 0; }
-  .tl-meta span { display: block; }
-  .tl-date { text-wrap: balance; }
-  .tl-date + .tl-kind::before { content: none; }
-  .tl-body {
-    position: relative;
-    padding: 0 0 1.5rem 1.25rem;
-    border-left: 1px solid var(--border);
-  }
-  .tl:last-child .tl-body { padding-bottom: 0; border-left-color: transparent; }
-  .tl-body::before { display: block; }
 }
 
 /* Phones and small tablets: hamburger left, name centred, theme toggle right. */
