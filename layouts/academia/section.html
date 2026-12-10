@@ -15,7 +15,7 @@
         {{- with .Params.doi }}{{ $links = $links | append (dict "name" "DOI" "url" (printf "https://doi.org/%s" .)) }}{{ end }}
         {{- with .Params.code }}{{ $links = $links | append (dict "name" "Code" "url" .) }}{{ end }}
         {{- with .Params.slides }}{{ $links = $links | append (dict "name" "Slides" "url" .) }}{{ end }}
-        {{- with .Params.video }}{{ $links = $links | append (dict "name" "Video" "url" .) }}{{ end }}
+        {{- with .Params.presentation }}{{ $links = $links | append (dict "name" "Presentation" "url" .) }}{{ end }}
         <li>
           <p class="entry-title">
             {{- $title := partial "ph.html" (htmlEscape .Title) }}

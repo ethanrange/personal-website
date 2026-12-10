@@ -35,7 +35,7 @@ projects:
         url: "https://github.com/ethanrange/safe-pattern-generation"
       - name: "Paper"
         url: "https://www.cl.cam.ac.uk/~jdy22/papers/safe-pattern-generation-for-multi-stage-programming.pdf"
-      - name: "Talk"
+      - name: "Presentation"
         url: "https://youtu.be/QA4lKyEeqgY"
   - title: "ProbFX-RoadMarkings"
     language: "Haskell, C++"

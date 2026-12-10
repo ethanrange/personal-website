@@ -33,6 +33,7 @@ organising:
   - date: "2023"
     location: "Seattle, US"
     title: "ICFP 2023"
+    url: "https://icfp23.sigplan.org/track/icfp-2023-volunteers"
     role: "Student Volunteer"
 
 cascade:
