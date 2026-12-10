@@ -42,13 +42,4 @@ projects:
         url: "https://github.com/ethanrange/neuroevolution-remastered"
       - name: "Live demo"
         url: "https://neuroevolution.ethanrange.com"
-  - date: "2021"
-    title: "grade-calculator"
-    subtitle: "HTML"
-    details: "PLACEHOLDER: one-line summary"
-    links:
-      - name: "Code"
-        url: "https://github.com/ethanrange/grade-calculator"
-      - name: "Live demo"
-        url: "https://calc.ethanrange.com"
 ---
