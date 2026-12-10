@@ -6,36 +6,31 @@ description: "PLACEHOLDER: projects page description (about 150 characters)."
 # Optional line under the page heading. Delete to hide.
 lead: "PLACEHOLDER: optional intro line"
 
-# A few selected projects, newest first, in the order written here.
-# Same row layout as the Career page; copy an entry to add another.
-#   date:     year, e.g. "2024"
+# A few selected projects, shown in the order written here.
+# Copy an entry to add another.
 #   title:    project name
-#   subtitle: optional second line, e.g. the language
+#   language: optional small grey tag after the name
 #   details:  optional one-line summary (Markdown allowed)
-#   url:      optional: makes the title a link
+#   url:      optional: makes the name a link
 #   links:    optional small links under the summary (an empty url is hidden)
 projects:
-  - date: "2024"
-    title: "safe-pattern-generation"
-    subtitle: "OCaml"
+  - title: "safe-pattern-generation"
+    language: "OCaml"
     details: "PLACEHOLDER: one-line summary"
     links:
       - name: "Code"
         url: "https://github.com/ethanrange/safe-pattern-generation"
-  - date: "2023"
-    title: "optic-ml"
-    subtitle: "Haskell"
+  - title: "optic-ml"
+    language: "Haskell"
     details: "PLACEHOLDER: one-line summary"
     links:
       - name: "Code"
         url: "https://github.com/ethanrange/optic-ml"
-  - date: "2022"
-    title: "WACC Compiler"
-    subtitle: "Scala"
+  - title: "WACC Compiler"
+    language: "Scala"
     details: "PLACEHOLDER: one-line summary"
-  - date: "2022"
-    title: "neuroevolution-remastered"
-    subtitle: "TypeScript"
+  - title: "neuroevolution-remastered"
+    language: "TypeScript"
     details: "PLACEHOLDER: one-line summary"
     links:
       - name: "Code"

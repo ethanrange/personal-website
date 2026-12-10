@@ -10,32 +10,29 @@ lead: "PLACEHOLDER: optional intro line"
 # listed newest first (by "date"). Copy safe-pattern-generation.md to add one.
 # Individual pages are not generated.
 
-# "Conference organising": rows in the same layout as the Career page.
+# "Conference organising": one line per role, e.g.
+#   ICFP 2024 – Video Co-Chair, Organising Committee · Milan, IT, 2024
 # Delete the whole list to hide the section.
-#   date:     free text, e.g. "2024", "2023 – present"
 #   title:    conference or organisation, e.g. "ICFP 2024"
-#   location: optional, shown under the date, e.g. "Lisbon, PT"
-#   subtitle: your role
-#   details:  optional one-line summary (Markdown allowed)
-#   url:      optional: makes the title a link (e.g. the conference site)
-#   links:    optional small links under the summary
+#   role:     your role
+#   location: optional, e.g. "Lisbon, PT"
+#   date:     free text, e.g. "2024", "2023 – present"
+#   url:      optional: makes the title a link (e.g. the committee page)
+#   details:  optional summary on a second line (Markdown allowed)
 organising:
   - date: "2024"
     location: "Milan, IT"
     title: "ICFP 2024"
     url: "https://icfp24.sigplan.org/committee/icfp-2024-organizing-committee"
-    subtitle: "Video Co-Chair, Organising Committee"
-    details: "PLACEHOLDER: one-line summary"
+    role: "Video Co-Chair, Organising Committee"
   - date: "2024"
     location: "Copenhagen, DK"
     title: "PLDI 2024"
     url: "https://pldi24.sigplan.org/committee/pldi-2024-av-committee"
-    subtitle: "AV Committee"
-    details: "PLACEHOLDER: one-line summary"
+    role: "AV Committee"
   - date: "2023 – present"
     title: "ACM SIGPLAN"
-    subtitle: "Organising Committee"
-    details: "PLACEHOLDER: one-line summary"
+    role: "Organising Committee"
 
 cascade:
   build:

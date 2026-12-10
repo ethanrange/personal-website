@@ -229,8 +229,8 @@ p { margin: 0 0 1rem; }
 /* ---------- Home ---------- */
 /* Career timeline: one row per job or degree, between thin dividers. The
    columns follow the width of the content column (a container query), not the
-   window: narrow: date, title, subtitle, summary stacked; medium: date |
-   everything else; wide: date | title and subtitle | summary. */
+   window: narrow: date, title, subtitle, summary stacked; otherwise date |
+   everything else. */
 .timeline {
   container-type: inline-size;
   list-style: none;
@@ -252,7 +252,15 @@ p { margin: 0 0 1rem; }
 .tl-title { font-weight: 600; }
 .tl-sub { color: var(--muted); }
 .tl-detail { margin-top: 0.25rem; }
-.tl-links { font-size: 0.875rem; margin-top: 0.25rem; }
+
+/* Plain lists for projects, publications and organising roles. */
+.entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.entries-compact { gap: 0.75rem; }
+.entries p { margin: 0; }
+.entry-title { font-weight: 600; }
+.entry-tag { margin-left: 0.375rem; font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+.entry-meta { color: var(--muted); }
+.entry-links { font-size: 0.875rem; margin-top: 0.25rem; }
 
 @container (min-width: 32rem) {
   .tl { grid-template-columns: 7.5rem minmax(0, 1fr); }
@@ -260,11 +268,6 @@ p { margin: 0 0 1rem; }
   .tl-meta span { display: block; text-wrap: balance; }
   .tl-date + .tl-loc::before { content: none; }
   .tl-detail { grid-column: 2; }
-}
-@container (min-width: 46rem) {
-  .tl { grid-template-columns: 7.5rem minmax(0, 18rem) minmax(0, 1fr); }
-  .tl-meta { grid-row: auto; }
-  .tl-detail { grid-column: 3; margin-top: 0; }
 }
 
 /* ---------- Contact ---------- */

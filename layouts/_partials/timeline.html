@@ -1,4 +1,4 @@
-{{- /* Rows between thin dividers: date and location | title and subtitle | summary and links.
+{{- /* Career rows between thin dividers: date and location | title, subtitle, summary and links.
        Takes a list of entries with date, location, title, subtitle, details, url, links. */ -}}
 <ol class="timeline">
   {{- range . }}
@@ -22,11 +22,7 @@
       {{- with .details }}
       <p>{{ partial "ph.html" (. | markdownify) }}</p>
       {{- end }}
-      {{- with $links }}
-      <p class="tl-links">
-        {{- range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end -}}
-      </p>
-      {{- end }}
+      {{- partial "links.html" $links }}
     </div>
     {{- end }}
   </li>

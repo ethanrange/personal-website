@@ -3,5 +3,20 @@
     {{- with .Params.lead }}
     <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
     {{- end }}
-    {{ partial "timeline.html" .Params.projects }}
+    {{- /* One entry per project: name and language tag, summary, links. */}}
+    <ul class="entries">
+      {{- range .Params.projects }}
+      <li>
+        <p class="entry-title">
+          {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
+          {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
+          {{- with .language }} <span class="entry-tag">{{ . }}</span>{{ end -}}
+        </p>
+        {{- with .details }}
+        <p>{{ partial "ph.html" (. | markdownify) }}</p>
+        {{- end }}
+        {{- partial "links.html" .links }}
+      </li>
+      {{- end }}
+    </ul>
 {{ end }}
