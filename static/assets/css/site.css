@@ -183,7 +183,7 @@ p { margin: 0 0 1rem; }
   box-shadow: 0 0 0 1px var(--border);
 }
 .sidebar .name { font-size: 1.375rem; font-weight: 600; line-height: 1.25; margin: 0 0 0.25rem; }
-.sidebar .role { margin: 0; }
+.sidebar .role { margin: 0 0 0.5rem; }
 /* Employer and location, each with a small icon (as on GitHub profiles). */
 .sidebar .org,
 .sidebar .loc { display: flex; align-items: center; gap: 0.375rem; margin: 0; }

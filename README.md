@@ -18,10 +18,11 @@ grep -rn PLACEHOLDER content hugo.toml
 | Navigation | `hugo.toml` → `[menus]` |
 | Home page title/description and bio | `content/_index.md` (the bio is the Markdown under the front matter) |
 | Career timeline (jobs and degrees) | `content/career/_index.md` |
+| Selected projects | `projects` list in `content/projects/_index.md` |
 | A publication or talk | `content/academia/<name>.md` (one file each; copy one to add another) |
 | Conference organising | `organising` list in `content/academia/_index.md` |
 | Contact page text | `content/contact/_index.md` |
-| Page titles/descriptions for Career, Academia, Contact | `seoTitle` and `description` in each section's `_index.md` |
+| Page titles/descriptions for Career, Projects, Academia, Contact | `seoTitle` and `description` in each section's `_index.md` |
 | Profile picture | replace `static/images/profile.png` (and update `imageWidth`/`imageHeight`/`imageAlt` in `hugo.toml`) |
 | Styling | `static/assets/css/site.css` |
 
