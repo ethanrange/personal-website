@@ -10,7 +10,7 @@ lead: "PLACEHOLDER: optional intro line"
 # listed newest first (by "date"). Copy safe-pattern-generation.md to add one.
 # Individual pages are not generated.
 
-# "Conference organising": one line per role, e.g.
+# "Service": one line per role (organising, volunteering, reviewing...), e.g.
 #   ICFP 2024 – Video Co-Chair, Organising Committee · Milan, IT, 2024
 # Delete the whole list to hide the section.
 #   title:    conference or organisation, e.g. "ICFP 2024"
@@ -19,7 +19,7 @@ lead: "PLACEHOLDER: optional intro line"
 #   date:     free text, e.g. "2024", "2023 – present"
 #   url:      optional: makes the title a link (e.g. the committee page)
 #   details:  optional summary on a second line (Markdown allowed)
-organising:
+service:
   - date: "2024"
     location: "Milan, IT"
     title: "ICFP 2024"

@@ -41,10 +41,10 @@
       </ul>
     </section>
     {{- end }}
-    {{- /* Organising roles, one line each: conference – role · place, year. */}}
-    {{- with .Params.organising }}
-    <section class="page-section" aria-labelledby="organising-heading">
-      <h2 id="organising-heading">Conference organising</h2>
+    {{- /* Service roles, one line each: conference – role · place, year. */}}
+    {{- with .Params.service }}
+    <section class="page-section" aria-labelledby="service-heading">
+      <h2 id="service-heading">Service</h2>
       <ul class="entries entries-compact">
         {{- range . }}
         <li>
