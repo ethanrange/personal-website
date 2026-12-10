@@ -11,12 +11,11 @@ lead: "PLACEHOLDER: optional intro line"
 #   title:    project name
 #   language: optional small grey label after the name
 #   details:  optional one-line summary (Markdown allowed)
-#   image:    optional picture on top of the card (16:9 works best), e.g.
+#   image:    optional small picture on the right of the card (16:9 works best), e.g.
 #             "/images/projects/neuroevolution.png" for a file saved at
 #             static/images/projects/neuroevolution.png.
 #             A value starting with PLACEHOLDER shows a highlighted box instead.
 #   imageAlt: what the picture shows, for screen readers
-#   wide:     true to span the full width, with the picture on the left
 #   url:      optional: makes the name a link
 #   links:    optional small links under the summary (an empty url is hidden)
 #   note:     optional small grey line instead of links, e.g. "Team project · no public code"
@@ -44,7 +43,6 @@ projects:
     details: "PLACEHOLDER: one-line summary"
     image: "PLACEHOLDER: demo screenshot"
     imageAlt: ""
-    wide: true
     links:
       - name: "Live demo"
         url: "https://neuroevolution.ethanrange.com"
