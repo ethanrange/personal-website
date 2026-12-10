@@ -190,7 +190,8 @@ p { margin: 0 0 1rem; }
 }
 .sidebar .name { font-size: 1.375rem; font-weight: 600; line-height: 1.25; margin: 0 0 0.25rem; }
 .sidebar .role { margin: 0; }
-.sidebar .org { color: var(--muted); margin: 0 0 1rem; }
+.sidebar .org { margin: 0; }
+.sidebar .loc { color: var(--muted); margin: 0 0 1rem; }
 
 /* Profile links as a plain list: small icon + label, like academicpages.github.io. */
 .social {
@@ -247,7 +248,9 @@ p { margin: 0 0 1rem; }
   border-bottom: 1px solid var(--border);
 }
 .tl p { margin: 0; }
-.tl-date { font-size: 0.875rem; color: var(--tl-date); font-variant-numeric: tabular-nums; }
+.tl-meta { font-size: 0.875rem; color: var(--muted); }
+.tl-date { color: var(--tl-date); font-variant-numeric: tabular-nums; }
+.tl-date + .tl-loc::before { content: "·"; margin: 0 0.375rem; }
 .tl-title { font-weight: 600; }
 .tl-sub { color: var(--tl-role); }
 .tl-detail { margin-top: 0.25rem; }
@@ -255,12 +258,14 @@ p { margin: 0 0 1rem; }
 
 @container (min-width: 32rem) {
   .tl { grid-template-columns: 7.5rem minmax(0, 1fr); }
-  .tl-date { grid-row: 1 / span 2; padding-top: 0.125rem; text-wrap: balance; }
+  .tl-meta { grid-row: 1 / span 2; padding-top: 0.125rem; }
+  .tl-meta span { display: block; text-wrap: balance; }
+  .tl-date + .tl-loc::before { content: none; }
   .tl-detail { grid-column: 2; }
 }
 @container (min-width: 44rem) {
   .tl { grid-template-columns: 7.5rem minmax(0, 15rem) minmax(0, 1fr); }
-  .tl-date { grid-row: auto; }
+  .tl-meta { grid-row: auto; }
   .tl-detail { grid-column: 3; margin-top: 0; }
 }
 
@@ -323,8 +328,8 @@ p { margin: 0 0 1rem; }
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);
   }
-  div.sidebar .avatar { grid-row: 1 / 4; width: 96px; height: 96px; margin: 0; }
-  div.sidebar .org { margin: 0; }
+  div.sidebar .avatar { grid-row: 1 / 5; width: 96px; height: 96px; margin: 0; }
+  div.sidebar .loc { margin: 0; }
   /* Links in a wrapping row under the photo. */
   div.sidebar .social { grid-column: 1 / -1; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 }

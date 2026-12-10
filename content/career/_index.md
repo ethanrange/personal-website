@@ -7,31 +7,35 @@ description: "PLACEHOLDER: career page description (about 150 characters)."
 lead: "PLACEHOLDER: optional intro line"
 
 # Jobs and degrees in one timeline, newest first (by start year), in the order written here.
-# Each entry is a row: date | title and subtitle | one-line summary and links.
+# Each entry is a row: date and location | title and subtitle | one-line summary and links.
 # Copy an entry to add another; delete one you don't need.
 #   kind:     work or education (not shown; used for the search-engine data,
 #             where education titles become "alumniOf")
-#   date:     free text, e.g. "2024", "2022 – 2024", "Nov 2024 – present"
+#   date:     free text, e.g. "2024", "2022 – 2024", "2024 – present"
+#   location: optional, shown under the date, e.g. "London, UK"
 #   title:    the main line: employer or university
-#   subtitle: optional second line, e.g. "Software Engineer · Berlin" or "MSc · Edinburgh"
+#   subtitle: optional second line: your role, or the degree
 #   details:  optional one-line summary (Markdown allowed)
 #   url:      optional: makes the title a link
 #   links:    optional small links under the summary (an empty url is hidden)
 timeline:
   - kind: work
-    date: "PLACEHOLDER: start year – present"
+    date: "2026 – present"
     title: "G-Research"
-    subtitle: "Software Engineer · London"
+    location: "London, UK"
+    subtitle: "Software Engineer"
     details: "PLACEHOLDER: one-line summary"
   - kind: work
-    date: "2024 – PLACEHOLDER: end year"
+    date: "2024 – 2026"
     title: "Optiver"
-    subtitle: "Software Engineer · Amsterdam"
+    location: "Amsterdam, NL"
+    subtitle: "Software Engineer"
     details: "PLACEHOLDER: one-line summary"
   - kind: education
     date: "2023 – 2024"
     title: "University of Cambridge"
-    subtitle: "MPhil Advanced Computer Science · Cambridge"
+    location: "Cambridge, UK"
+    subtitle: "MPhil Advanced Computer Science"
     details: "PLACEHOLDER: one-line summary"
     links:
       - name: "Dissertation (PDF)"
@@ -39,17 +43,20 @@ timeline:
   - kind: work
     date: "2022"
     title: "Marshall Wace"
-    subtitle: "Technology Intern · London"
+    location: "London, UK"
+    subtitle: "Technology Intern"
     details: "PLACEHOLDER: one-line summary"
   - kind: work
     date: "2021 – 2023"
     title: "Imperial College London"
-    subtitle: "Undergraduate Teaching Assistant · London"
+    location: "London, UK"
+    subtitle: "Undergraduate Teaching Assistant"
     details: "PLACEHOLDER: one-line summary"
   - kind: education
     date: "2020 – 2023"
     title: "Imperial College London"
-    subtitle: "BEng Computing · London"
+    location: "London, UK"
+    subtitle: "BEng Computing"
     details: "PLACEHOLDER: one-line summary"
     links:
       - name: "Dissertation (PDF)"

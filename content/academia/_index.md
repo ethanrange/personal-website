@@ -14,6 +14,7 @@ lead: "PLACEHOLDER: optional intro line"
 # Delete the whole list to hide the section.
 #   date:     free text, e.g. "2024", "2023 – present"
 #   title:    conference or organisation, e.g. "ICFP 2024"
+#   location: optional, shown under the date, e.g. "Lisbon, PT"
 #   subtitle: your role
 #   details:  optional one-line summary (Markdown allowed)
 #   url:      optional: makes the title a link (e.g. the conference site)
