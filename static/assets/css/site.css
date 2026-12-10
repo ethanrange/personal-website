@@ -15,6 +15,10 @@
   --nav-bg: #23262e;
   --ph-bg: #4a3b00;
   --ph-line: #c9a227;
+  /* Timeline colours (as on chloelau.fyi/work): dates green, roles violet.
+     Soft, and distinct from the blue link colour. */
+  --tl-date: #a7cf9f;
+  --tl-role: #c2b3ec;
   --nav-h: 3.75rem;
   /* One system font family for everything: no web fonts to download. */
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -32,6 +36,8 @@
   --nav-bg: #ffffff;
   --ph-bg: #fff3bf;
   --ph-line: #b08800;
+  --tl-date: #3d6b35;
+  --tl-role: #63509a;
 }
 
 *,
@@ -241,9 +247,9 @@ p { margin: 0 0 1rem; }
   border-bottom: 1px solid var(--border);
 }
 .tl p { margin: 0; }
-.tl-date { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-date { font-size: 0.875rem; color: var(--tl-date); font-variant-numeric: tabular-nums; }
 .tl-title { font-weight: 600; }
-.tl-sub { color: var(--muted); }
+.tl-sub { color: var(--tl-role); }
 .tl-detail { margin-top: 0.25rem; }
 .tl-links { font-size: 0.875rem; margin-top: 0.25rem; }
 

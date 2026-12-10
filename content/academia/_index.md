@@ -19,13 +19,13 @@ lead: "PLACEHOLDER: optional intro line"
 #   url:      optional: makes the title a link (e.g. the conference site)
 #   links:    optional small links under the summary
 organising:
-  - date: "PLACEHOLDER: dates"
-    title: "PLACEHOLDER: conference or organisation"
-    subtitle: "PLACEHOLDER: role"
+  - date: "2024"
+    title: "ICFP 2024"
+    subtitle: "Corresponding Video Co-Chair"
     details: "PLACEHOLDER: one-line summary"
-  - date: "PLACEHOLDER: dates"
-    title: "PLACEHOLDER: conference or organisation"
-    subtitle: "PLACEHOLDER: role"
+  - date: "2023 – present"
+    title: "ACM SIGPLAN"
+    subtitle: "Organising Committee"
     details: "PLACEHOLDER: one-line summary"
 
 cascade:

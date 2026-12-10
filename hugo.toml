@@ -24,9 +24,9 @@ enableRobotsTXT = true
   name = "Ethan Range"
 
   # Shown under your name on the home page and used in the Person structured data.
-  jobTitle = "PLACEHOLDER: job title"
-  employer = "PLACEHOLDER: employer"
-  location = "PLACEHOLDER: city"
+  jobTitle = "Software Engineer"
+  employer = "G-Research"
+  location = "London"
 
   # Fallback description for pages that don't set their own (about 150-160 characters).
   description = "PLACEHOLDER: one-sentence description of you (about 155 characters)."
