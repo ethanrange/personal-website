@@ -30,9 +30,10 @@ organising:
     title: "PLDI 2024"
     url: "https://pldi24.sigplan.org/committee/pldi-2024-av-committee"
     role: "AV Committee"
-  - date: "2023 – present"
-    title: "ACM SIGPLAN"
-    role: "Organising Committee"
+  - date: "2023"
+    location: "Seattle, US"
+    title: "ICFP 2023"
+    role: "Student Volunteer"
 
 cascade:
   build:
