@@ -1,0 +1,18 @@
+{{- /* schema.org ScholarlyArticle for each publication. PLACEHOLDER values are left out. */ -}}
+{{- $items := slice -}}
+{{- range .Pages.ByDate.Reverse -}}
+  {{- if not (hasPrefix .Title "PLACEHOLDER") -}}
+    {{- $a := dict "@context" "https://schema.org" "@type" "ScholarlyArticle" "headline" .Title "name" .Title "datePublished" (.Date.Format "2006") -}}
+    {{- $authors := slice -}}
+    {{- range .Params.authors }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $authors = $authors | append (dict "@type" "Person" "name" .) }}{{ end }}{{ end -}}
+    {{- with $authors }}{{ $a = merge $a (dict "author" .) }}{{ end -}}
+    {{- with .Params.doi }}{{ $a = merge $a (dict "sameAs" (printf "https://doi.org/%s" .)) }}{{ end -}}
+    {{- with .Params.pdf }}{{ $a = merge $a (dict "url" (. | absURL)) }}{{ end -}}
+    {{- $items = $items | append $a -}}
+  {{- end -}}
+{{- end -}}
+{{- with $items }}
+<script type="application/ld+json">
+{{ $items | jsonify (dict "indent" "  ") | safeJS }}
+</script>
+{{- end }}

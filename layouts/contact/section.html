@@ -1,0 +1,13 @@
+{{ define "main" }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    <div class="page-lead">{{ partial "ph.html" .Content }}</div>
+    <ul class="contact-list">
+      {{- range site.Params.links }}
+      {{- if eq .icon "email" }}
+      <li>{{ partial "icon.html" "email" }}<span class="visually-hidden">{{ .name }}: </span><a data-e="{{ base64Encode site.Params.email }}" data-show>Email address</a><noscript> (enable JavaScript to see the address)</noscript></li>
+      {{- else }}
+      <li>{{ partial "icon.html" .icon }}<span class="visually-hidden">{{ .name }}: </span><a href="{{ .url }}" rel="me">{{ .label | default .name }}</a></li>
+      {{- end }}
+      {{- end }}
+    </ul>
+{{ end }}

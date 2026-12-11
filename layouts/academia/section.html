@@ -1,0 +1,68 @@
+{{ define "main" }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Params.lead }}
+    <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
+    {{- end }}
+    {{- /* Publications and talks, newest first, as citations:
+           title / authors / venue · place, year / links. */}}
+    {{- with .Pages.ByDate.Reverse }}
+    <section class="page-section" aria-labelledby="pubs-heading">
+      <h2 id="pubs-heading">Publications and talks</h2>
+      <ul class="entries">
+        {{- range . }}
+        {{- $links := slice }}
+        {{- with .Params.pdf }}{{ $links = $links | append (dict "name" "PDF" "url" .) }}{{ end }}
+        {{- with .Params.doi }}{{ $links = $links | append (dict "name" "DOI" "url" (printf "https://doi.org/%s" .)) }}{{ end }}
+        {{- with .Params.code }}{{ $links = $links | append (dict "name" "Code" "url" .) }}{{ end }}
+        {{- with .Params.slides }}{{ $links = $links | append (dict "name" "Slides" "url" .) }}{{ end }}
+        {{- with .Params.presentation }}{{ $links = $links | append (dict "name" "Presentation" "url" .) }}{{ end }}
+        <li>
+          <p class="entry-title">
+            {{- $title := partial "ph.html" (htmlEscape .Title) }}
+            {{- with .Params.link }}<a href="{{ . }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end -}}
+          </p>
+          {{- with .Params.authors }}
+          <p>{{ partial "ph.html" (htmlEscape (delimit . ", ")) }}</p>
+          {{- end }}
+          <p class="entry-meta">
+            {{- with .Params.venue }}{{ partial "ph.html" (htmlEscape .) }} · {{ end -}}
+            {{- with .Params.location }}{{ partial "ph.html" (htmlEscape .) }}, {{ end -}}
+            {{ .Date.Format "2006" -}}
+          </p>
+          {{- partial "links.html" $links }}
+          {{- with .Params.abstract }}
+          <details class="abstract">
+            <summary>Abstract</summary>
+            <p>{{ partial "ph.html" (htmlEscape .) }}</p>
+          </details>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+    {{- /* Service roles, one line each: conference – role · place, year. */}}
+    {{- with .Params.service }}
+    <section class="page-section" aria-labelledby="service-heading">
+      <h2 id="service-heading">Service</h2>
+      <ul class="entries entries-compact">
+        {{- range . }}
+        <li>
+          <p>
+            <strong class="entry-name">
+              {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
+              {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
+            </strong>
+            {{- with .role }} – {{ partial "ph.html" (htmlEscape .) }}{{ end -}}
+            {{- $where := slice }}{{ with .location }}{{ $where = $where | append . }}{{ end }}{{ with .date }}{{ $where = $where | append . }}{{ end -}}
+            {{- with $where }} <span class="entry-meta">· {{ partial "ph.html" (htmlEscape (delimit . ", ")) }}</span>{{ end -}}
+          </p>
+          {{- with .details }}
+          <p class="entry-meta">{{ partial "ph.html" (. | markdownify) }}</p>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+{{ end }}

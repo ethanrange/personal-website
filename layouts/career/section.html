@@ -1,0 +1,7 @@
+{{ define "main" }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Params.lead }}
+    <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
+    {{- end }}
+    {{ partial "timeline.html" .Params.timeline }}
+{{ end }}

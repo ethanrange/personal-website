@@ -1,0 +1,6 @@
+{{- /* Small links ("PDF · Code"), skipping any with an empty url. Takes a list of {name, url}. */ -}}
+{{- with where (. | default slice) "url" "!=" "" }}
+<p class="entry-links">
+  {{- range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end -}}
+</p>
+{{- end }}

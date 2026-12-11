@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="container">
+    <button class="icon-btn menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" hidden>{{ partial "icon.html" "menu" }}</button>
+    <a class="brand" href="/">{{ site.Params.name }}</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) (and $.IsHome (eq .URL "/")) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme" hidden>{{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}</button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,10 @@
+{{- /* Labelled profile buttons. Email links to /contact/ until the script builds the mailto. */ -}}
+<ul class="social">
+  {{- range site.Params.links }}
+  {{- if eq .icon "email" }}
+  <li><a href="/contact/" data-e="{{ base64Encode site.Params.email }}">{{ partial "icon.html" "email" }}{{ .name }}</a></li>
+  {{- else }}
+  <li><a href="{{ .url }}" rel="me">{{ partial "icon.html" .icon }}{{ .name }}</a></li>
+  {{- end }}
+  {{- end }}
+</ul>

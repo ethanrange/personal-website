@@ -1,0 +1,15 @@
+{{- /* Name, summary, then language and links: shared by both kinds of project card. */ -}}
+<div class="tile-body">
+  <p class="tile-name">
+    {{- if .url }}<a href="{{ .url }}">{{ partial "ph.html" (htmlEscape .title) }}</a>
+    {{- else }}{{ partial "ph.html" (htmlEscape .title) }}{{ end -}}
+  </p>
+  {{- with .details }}
+  <p class="tile-text">{{ partial "ph.html" (. | markdownify) }}</p>
+  {{- end }}
+  <div class="tile-foot">
+    {{- with .language }}<span class="tile-tag">{{ . }}</span>{{ end }}
+    {{- partial "links.html" .links }}
+    {{- with .note }}<span class="tile-tag tile-note">{{ . }}</span>{{ end }}
+  </div>
+</div>

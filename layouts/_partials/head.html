@@ -1,0 +1,55 @@
+{{- /* Title: home uses its own title; other pages use seoTitle or "Title – Site". */ -}}
+{{- $title := .Title -}}
+{{- if not .IsHome -}}{{- $title = .Params.seoTitle | default (printf "%s – %s" .Title site.Title) -}}{{- end -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- $img := site.Params.image | absURL -}}
+{{- $is404 := eq .Kind "404" -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* Apply a saved theme before first paint (dark is the default) and flag JS support. */}}
+<script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement)</script>
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+<meta name="author" content="{{ site.Params.name }}">
+<meta name="theme-color" content="#23262e">
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicons/android-chrome-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+<link rel="manifest" href="/favicons/site.webmanifest">
+{{- if not $is404 }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="{{ if .IsHome }}profile{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $img }}">
+<meta property="og:image:width" content="{{ site.Params.imageWidth }}">
+<meta property="og:image:height" content="{{ site.Params.imageHeight }}">
+<meta property="og:image:alt" content="{{ site.Params.imageAlt }}">
+{{- if .IsHome }}
+{{- $parts := split site.Params.name " " }}
+<meta property="profile:first_name" content="{{ index $parts 0 }}">
+<meta property="profile:last_name" content="{{ delimit (after 1 $parts) " " }}">
+{{- end }}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $img }}">
+<meta name="twitter:image:alt" content="{{ site.Params.imageAlt }}">
+{{- end }}
+{{- if .IsHome }}
+{{ partial "jsonld-person.html" . }}
+{{- end }}
+{{- if eq .Section "academia" }}
+{{ partial "jsonld-publications.html" . }}
+{{- end }}

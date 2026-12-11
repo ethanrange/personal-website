@@ -1,0 +1,3 @@
+{{- /* Takes HTML; wraps any "PLACEHOLDER: ..." text in a highlighted span so
+       unfinished copy stands out on the page. Has no effect once it's filled in. */ -}}
+{{- . | replaceRE `(PLACEHOLDER[^<]*)` `<span class="placeholder">$1</span>` | safeHTML -}}

@@ -1,0 +1,37 @@
+{{ define "main" }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Params.lead }}
+    <p class="page-lead">{{ partial "ph.html" (htmlEscape .) }}</p>
+    {{- end }}
+    {{- /* Projects with an image become same-size picture tiles, three to a row;
+       projects without one are listed below as full-width text cards. */}}
+    {{- $tiles := slice }}{{ $others := slice }}
+    {{- range .Params.projects }}{{ if .image }}{{ $tiles = $tiles | append . }}{{ else }}{{ $others = $others | append . }}{{ end }}{{ end }}
+    {{- with $tiles }}
+    <div class="tiles-box">
+    <ul class="tiles">
+      {{- range . }}
+      {{- $p := . }}
+      <li class="tile">
+        {{- if hasPrefix .image "PLACEHOLDER" }}
+        <div class="tile-img placeholder">{{ .image }}</div>
+        {{- else }}
+        <img class="tile-img" src="{{ .image }}" alt="{{ $p.imageAlt | default "" }}" decoding="async">
+        {{- end }}
+        {{- partial "project-body.html" . }}
+      </li>
+      {{- end }}
+    </ul>
+    </div>
+    {{- end }}
+    {{- with $others }}
+    <section class="page-section" aria-labelledby="other-projects">
+      <h2 id="other-projects">{{ $.Params.otherHeading | default "Other projects" }}</h2>
+      <ul class="others">
+        {{- range . }}
+        <li class="tile">{{ partial "project-body.html" . }}</li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+{{ end }}
