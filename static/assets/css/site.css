@@ -361,6 +361,10 @@ div.tile-img { display: flex; align-items: center; justify-content: center; padd
 
 /* ---------- Wider screens: sidebar on the left, sticky ---------- */
 @media (min-width: 768px) {
+  /* 40px from the window edge, matching the 40px between the photo and the
+     divider, so the photo sits centred in its column at half-screen widths.
+     The inner width stays 1100px, so full-width screens look the same. */
+  .container { padding: 0 2.5rem; max-width: calc(1100px + 5rem); }
   .layout {
     grid-template-columns: 14.5rem minmax(0, 1fr);
     gap: 0;
