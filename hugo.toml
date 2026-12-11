@@ -26,6 +26,8 @@ enableRobotsTXT = true
   # Shown under your name on the home page and used in the Person structured data.
   jobTitle = "Software Engineer"
   employer = "G-Research"
+  # Optional: makes the employer in the sidebar a link.
+  employerUrl = "https://www.gresearch.com/"
   location = "London, UK"
 
   # Fallback description for pages that don't set their own (about 150-160 characters).

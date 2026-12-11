@@ -3,7 +3,7 @@
 {{- $p := dict "@context" "https://schema.org" "@type" "Person" "name" site.Params.name
       "url" (strings.TrimSuffix "/" site.BaseURL) "image" (site.Params.image | absURL) -}}
 {{- with site.Params.jobTitle }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $p = merge $p (dict "jobTitle" .) }}{{ end }}{{ end -}}
-{{- with site.Params.employer }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $p = merge $p (dict "worksFor" (dict "@type" "Organization" "name" .)) }}{{ end }}{{ end -}}
+{{- with site.Params.employer }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $org := dict "@type" "Organization" "name" . }}{{ with site.Params.employerUrl }}{{ $org = merge $org (dict "url" .) }}{{ end }}{{ $p = merge $p (dict "worksFor" $org) }}{{ end }}{{ end -}}
 {{- $alumni := slice -}}
 {{- range where ((site.GetPage "/career").Params.timeline | default slice) "kind" "education" -}}
   {{- with .title }}{{ if not (hasPrefix . "PLACEHOLDER") }}{{ $alumni = $alumni | append (dict "@type" "CollegeOrUniversity" "name" .) }}{{ end }}{{ end -}}
