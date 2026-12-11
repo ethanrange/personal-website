@@ -86,7 +86,9 @@ h2 { font-size: 1.375rem; }
 h3 { font-size: 1.125rem; }
 /* The big headings use the monospace face: the name in the header and
    sidebar, and page and section headings. Everything else is the UI font. */
-.brand, .sidebar .name, .content h1, .content h2 { font-family: var(--mono); font-weight: 600; letter-spacing: -0.02em; }
+/* A monospace space is as wide as a letter, which leaves a gap between
+   words; pull it in to roughly a normal word space. */
+.brand, .sidebar .name, .content h1, .content h2 { font-family: var(--mono); font-weight: 600; letter-spacing: -0.02em; word-spacing: -0.25em; }
 p { margin: 0 0 1rem; }
 
 .visually-hidden {
@@ -192,7 +194,7 @@ p { margin: 0 0 1rem; }
 .avatar {
   width: 120px;
   height: 120px;
-  margin: 0 0 1rem;
+  margin: 0 0 1.5rem;
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 0 0 1px var(--border);
