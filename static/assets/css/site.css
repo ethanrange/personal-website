@@ -361,12 +361,8 @@ div.tile-img { display: flex; align-items: center; justify-content: center; padd
 
 /* ---------- Wider screens: sidebar on the left, sticky ---------- */
 @media (min-width: 768px) {
-  /* A wider margin at the window edge on tablets and half-width windows
-     (40px at 800px, 48px from 960px), so the sidebar isn't pressed against it.
-     The inner width stays 1100px, so full-width screens look the same. */
-  .container { padding: 0 clamp(1.25rem, 5vw, 3rem); max-width: calc(1100px + 6rem); }
   .layout {
-    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-columns: 14.5rem minmax(0, 1fr);
     gap: 0;
     padding-top: 3rem;
   }
@@ -374,11 +370,12 @@ div.tile-img { display: flex; align-items: center; justify-content: center; padd
     position: sticky;
     top: calc(var(--nav-h) + 3rem);
     align-self: start;
-    padding-right: 2rem;
+    padding-right: 1.5rem;
   }
   /* Thin vertical divider between the sidebar and the content. */
-  .content { padding-left: 2.5rem; border-left: 1px solid var(--border); min-height: 100%; }
-  .avatar { width: 160px; height: 160px; }
+  .content { padding-left: 2.25rem; border-left: 1px solid var(--border); min-height: 100%; }
+  /* Nearly as wide as the name, so there is little empty space beside it. */
+  .avatar { width: 192px; height: 192px; }
 }
 
 /* Phones and small tablets: hamburger left, name centred, theme toggle right. */
