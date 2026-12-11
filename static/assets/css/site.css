@@ -235,7 +235,9 @@ p { margin: 0 0 1rem; }
 }
 .site-footer p { margin: 0; }
 
-.page-title { margin-bottom: 0.5rem; }
+/* Every tab's title is the same size, including "About me" on Home, which is
+   an h2 there because the name in the sidebar is the home page's h1. */
+.page-title { font-size: 1.75rem; margin-bottom: 0.5rem; }
 .page-lead { color: var(--muted); margin-bottom: 2rem; }
 .page-lead p { margin: 0; }
 .page-section + .page-section { margin-top: 2.5rem; }
