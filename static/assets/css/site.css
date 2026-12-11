@@ -361,6 +361,10 @@ div.tile-img { display: flex; align-items: center; justify-content: center; padd
 
 /* ---------- Wider screens: sidebar on the left, sticky ---------- */
 @media (min-width: 768px) {
+  /* A wider margin at the window edge on tablets and half-width windows
+     (40px at 800px, 48px from 960px), so the sidebar isn't pressed against it.
+     The inner width stays 1100px, so full-width screens look the same. */
+  .container { padding: 0 clamp(1.25rem, 5vw, 3rem); max-width: calc(1100px + 6rem); }
   .layout {
     grid-template-columns: 15rem minmax(0, 1fr);
     gap: 0;
