@@ -50,8 +50,8 @@ projects:
   - title: "neuroevolution-remastered"
     language: "TypeScript"
     details: "PLACEHOLDER: one-line summary"
-    image: "PLACEHOLDER: demo screenshot"
-    imageAlt: ""
+    image: "/images/projects/neuroevolution.webp"
+    imageAlt: "The simulator: a car on a polygon track, beside a diagram of its neural network's weights"
     links:
       - name: "Live demo"
         url: "https://neuroevolution.ethanrange.com"
